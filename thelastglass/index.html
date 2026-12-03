@@ -8,6 +8,9 @@
    e.g.  "Ada Example",                                                     */
 const SUPPORTERS = [
 ];
+/* ===== CAMPAIGN: flip to true the day the Seed&Spark page is approved and live.
+   Until then the page says "coming soon" and links nowhere. */
+const CAMPAIGN_LIVE = false;
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
@@ -121,6 +124,7 @@ a{color:inherit}
   text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;
   transition:color .3s var(--ez)}
 .cta:hover{color:var(--ink)}
+.cta.soon{color:var(--ink);text-decoration:none;cursor:default}
 .cta-note{margin-top:10px}
 .gotham{margin-top:22px;font-size:13px;line-height:1.6;color:var(--mut);max-width:46ch}
 .gotham a{color:var(--blue-ink);text-underline-offset:.2em}
@@ -184,9 +188,9 @@ footer{margin-top:clamp(96px,16vh,180px);border-top:1px solid var(--line);
       </ul>
       <p class="ig" style="--i:4"><span class="micro">Instagram</span> <a href="https://www.instagram.com/thelastglassfilm/">@thelastglassfilm</a></p>
       <div class="ask" style="--i:5">
-        <a class="cta" id="cta" href="https://seedandspark.com/fund/the-last-glass">follow the campaign on seed&amp;spark</a>
-        <p class="cta-note micro" id="cta-note">Pledge from January 12, 2027</p>
-        <p class="gotham">Prefer a tax-deductible donation? Give through our fiscal sponsor,
+        <p class="cta soon" id="cta">seed&amp;spark campaign coming soon</p>
+        <p class="cta-note micro" id="cta-note">Follow along on Instagram in the meantime</p>
+        <p class="gotham">Want to support the film now? Make a tax-deductible donation through our fiscal sponsor,
           <a href="https://fiscal.thegotham.org/film/5830/the-last-glass">The Gotham</a>.</p>
       </div>
     </div>
@@ -217,11 +221,12 @@ footer{margin-top:clamp(96px,16vh,180px);border-top:1px solid var(--line);
 <script>
 (function(){
   var names=SUPPORTERS.map(function(n){return String(n).trim()}).filter(Boolean);
-  var live=Date.now()>=Date.UTC(2027,0,12,5);              /* Jan 12 2027, 00:00 New York */
   var $=function(id){return document.getElementById(id)};
 
-  if(live){
-    $('cta').textContent='back the film on seed&spark';
+  if(CAMPAIGN_LIVE){
+    var a=document.createElement('a'); a.className='cta'; a.id='cta';
+    a.href='https://seedandspark.com/fund/the-last-glass'; a.textContent='back the film on seed&spark';
+    $('cta').replaceWith(a);
     $('cta-note').textContent='Pledge on Seed&Spark and your name joins the wall';
   }
 
